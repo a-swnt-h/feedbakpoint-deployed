@@ -1,0 +1,342 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block styles %}
+<style>
+
+/* HOME PAGE */
+
+.home-container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* PAGE HEADING */
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h2 {
+    font-size: 29px;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+    font-weight: 750;
+}
+
+.page-heading p {
+    color: #D6C4AF;
+    font-size: 15px;
+}
+
+/* SEARCH AND FILTER */
+
+.filter-form {
+    display: flex;
+    gap: 12px;
+    background: #FFFFFF;
+    padding: 18px;
+    border-radius: 14px;
+    border: 1px solid #D6C4AF;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+}
+
+.filter-form input,
+.filter-form select {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #D6C4AF;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    background: #FFFFFF;
+    color: #14213D;
+}
+
+.filter-form input::placeholder {
+    color: #8D8175;
+}
+
+.filter-form input:focus,
+.filter-form select:focus {
+    border-color: #1D3557;
+    box-shadow: 0 0 0 3px rgba(29,53,87,.12);
+}
+
+.filter-form select option {
+    background: #FFFFFF;
+    color: #14213D;
+}
+
+.filter-form button {
+    padding: 12px 25px;
+    background: linear-gradient(100deg, #14213D, #1D3557);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.filter-form button:hover {
+    background: #253B59;
+    transform: translateY(-2px);
+}
+
+/* FEEDBACK GRID */
+
+.feedback-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+/* FEEDBACK CARD */
+
+.feedback {
+    background: #FFFFFF;
+    border: 1px solid #D6C4AF;
+    border-radius: 16px;
+    padding: 23px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    transition: .3s ease;
+}
+
+.feedback:nth-child(3n+1) {
+    background: #FFFFFF;
+}
+
+.feedback:nth-child(3n+2) {
+    background: #FDFDFD;
+}
+
+.feedback:nth-child(3n) {
+    background: #F5F7FA;
+}
+
+.feedback:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,.22);
+    border-color: #1D3557;
+}
+
+/* CATEGORY */
+
+.category-tag {
+    display: inline-block;
+    background: #EAEFF5;
+    color: #14213D;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #D6C4AF;
+}
+
+/* PRODUCT NAME */
+
+.feedback h3 {
+    color: #14213D;
+    font-size: 19px;
+    margin: 18px 0 12px;
+    font-weight: 700;
+}
+
+/* STAR RATING */
+
+.stars {
+    color: #D4A017;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.empty-star {
+    color: #D9DEE5;
+}
+
+/* CARD FOOTER */
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #E5E8ED;
+    padding-top: 15px;
+    margin-top: 18px;
+}
+
+.posted-by {
+    color: #6B7788;
+    font-size: 13px;
+    margin: 0;
+}
+
+.posted-by b {
+    color: #14213D;
+}
+
+.feedback a {
+    color: #1D3557;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.feedback a:hover {
+    color: #6B705C;
+    text-decoration: underline;
+}
+
+/* EMPTY FEEDBACK */
+
+.empty-feedback {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px 20px;
+    background: #FFFFFF;
+    border-radius: 15px;
+    border: 1px solid #D6C4AF;
+    color: #6B7788;
+}
+
+.empty-feedback h3 {
+    color: #14213D;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .feedback-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .feedback-container {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-form {
+        flex-direction: column;
+    }
+
+    .page-heading h2 {
+        font-size: 24px;
+    }
+}
+
+</style>
+{% endblock styles %}
+
+
+{% block content %}
+
+<div class="home-container">
+
+    <div class="page-heading">
+        <h2>Explore Feedback</h2>
+        <p>Discover reviews and experiences shared by our community.</p>
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+
+    <form method="GET" class="filter-form">
+
+        <input type="text"
+               name="search"
+               placeholder="Search feedback..."
+               value="{{ request.GET.search }}">
+
+        <select name="category">
+            <option value="">All Categories</option>
+
+            {% for c in categories %}
+                <option value="{{ c.id }}"
+                    {% if request.GET.category == c.id|stringformat:"s" %}selected{% endif %}>
+                    {{ c.category_name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <select name="sort">
+            <option value="newest" {% if request.GET.sort != 'newest' %}selected{% endif %}>
+                Newest First
+            </option>
+
+            <option value="oldest" {% if request.GET.sort == 'oldest' %}selected{% endif %}>
+                Oldest First
+            </option>
+        </select>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <!-- FEEDBACK CARDS -->
+
+    <div class="feedback-container">
+
+        {% for f in feedbacks %}
+
+        <div class="feedback">
+
+            <div class="card-top">
+                <span class="category-tag">
+                    {{ f.category.category_name }}
+                </span>
+            </div>
+
+            <h3>{{ f.product }}</h3>
+
+            <div class="stars">
+                {% for i in "12345" %}
+                    {% if forloop.counter <= f.rating %}
+                        ★
+                    {% else %}
+                        <span class="empty-star">★</span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <div class="card-footer">
+
+                <p class="posted-by">
+                    By <b>{{ f.user.username }}</b>
+                </p>
+
+                <a href="{% url 'feedback_detail' f.id %}">
+                    Read More →
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-feedback">
+            <h3>No Feedback Found</h3>
+            <p>Try searching with another keyword or category.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

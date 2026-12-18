@@ -1,0 +1,132 @@
+
+{% extends "base.html" %}
+
+{% block styles %}
+<style>
+
+/* EDIT CONTAINER */
+
+.edit-container {
+    max-width: 650px;
+    margin: 40px auto;
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #D6C4AF;
+    box-shadow: 0 8px 25px rgba(11, 25, 48, 0.12);
+}
+
+/* HEADING */
+
+.edit-container h2 {
+    color: #14213D;
+    font-size: 25px;
+    margin-bottom: 8px;
+    font-weight: 750;
+}
+
+.edit-subtitle {
+    color: #64748B;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* FORM LABELS */
+
+.edit-container form p {
+    margin-bottom: 18px;
+    color: #14213D;
+    font-weight: 600;
+}
+
+/* INPUT FIELDS */
+
+.edit-container input,
+.edit-container select,
+.edit-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #D6C4AF;
+    border-radius: 9px;
+    font-size: 14px;
+    background: #F8FAFC;
+    color: #14213D;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.edit-container input:focus,
+.edit-container select:focus,
+.edit-container textarea:focus {
+    border-color: #1D3557;
+    box-shadow: 0 0 0 3px rgba(29, 53, 87, 0.12);
+    background: #FFFFFF;
+}
+
+.edit-container textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* SUBMIT BUTTON */
+
+.edit-container button {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(100deg, #14213D, #1D3557);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-container button:hover {
+    background: linear-gradient(100deg, #0B1930, #253B59);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(20, 33, 61, 0.18);
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .edit-container {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .edit-container h2 {
+        font-size: 23px;
+    }
+}
+
+</style>
+{% endblock styles %}
+
+{% block content %}
+
+<div class="edit-container">
+
+    <h2>Edit Feedback</h2>
+
+    <p class="edit-subtitle">
+        Update your feedback details below.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Update Feedback
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

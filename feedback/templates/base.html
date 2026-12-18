@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback Point</title>
+
+    {% block styles %}
+    {% endblock styles %}
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0B1930, #14213D, #1D3557);
+            color: #FFFFFF;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            background: #FFFFFF;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #E6D5C3;
+            box-shadow: 0 4px 15px rgba(0,0,0,.15);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 750;
+            color: #14213D;
+            text-decoration: none;
+            letter-spacing: .5px;
+            transition: .3s;
+        }
+
+        .logo:hover {
+            color: #1D3557;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #14213D;
+            font-size: 15px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #6B705C;
+        }
+
+        /* ADD FEEDBACK / REGISTER BUTTON */
+
+        .nav-links .add-btn {
+            background: linear-gradient(135deg, #14213D, #1D3557);
+            color: #FFFFFF !important;
+            padding: 10px 17px;
+            border-radius: 9px;
+            border: 1px solid #14213D;
+            transition: .3s;
+        }
+
+        .nav-links .add-btn:hover {
+            background: #1D3557;
+            color: #FFFFFF !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(20,33,61,.2);
+        }
+
+        /* LOGOUT BUTTON */
+
+        .logout-btn {
+            background: #FFFFFF;
+            color: #14213D !important;
+            padding: 10px 17px;
+            border: 1px solid #14213D;
+            border-radius: 9px;
+            transition: .3s;
+        }
+
+        .logout-btn:hover {
+            background: #14213D;
+            color: #FFFFFF !important;
+        }
+
+        /* USERNAME */
+
+        .welcome {
+            color: #1D3557;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            min-height: 75vh;
+        }
+
+        /* INPUTS */
+
+        input, select, textarea {
+            padding: 12px;
+            border: 1px solid #D6C4AF;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: #FFFFFF;
+            color: #14213D;
+            transition: .3s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #8D8175;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #1D3557;
+            box-shadow: 0 0 0 3px rgba(29,53,87,.15);
+        }
+
+        select option {
+            background: #FFFFFF;
+            color: #14213D;
+        }
+
+        /* BUTTONS */
+
+        button {
+            padding: 11px 20px;
+            background: linear-gradient(100deg, #14213D, #1D3557);
+            color: #FFFFFF;
+            border: 1px solid #1D3557;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        button:hover {
+            background: #253B59;
+            border-color: #253B59;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,.2);
+        }
+
+        /* COLOR ACCENTS */
+
+        .purple-accent {
+            color: #1D3557;
+        }
+
+        .pink-accent {
+            color: #D6C4AF;
+        }
+
+        .orange-accent {
+            color: #D4A017;
+        }
+
+        .turquoise-accent {
+            color: #AAB8C8;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            main {
+                margin: 20px auto;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+
+        <a href="{% url 'about' %}" class="logo">
+            Feedback Point
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{% url 'about' %}">Home</a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'add_feedback' %}" class="add-btn">
+                    + Add Feedback
+                </a>
+
+                <span class="welcome">
+                    Welcome {{ user.username }}
+                </span>
+
+                <a href="{% url 'logout' %}" class="logout-btn">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+
+                <a href="{% url 'register' %}" class="add-btn">
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

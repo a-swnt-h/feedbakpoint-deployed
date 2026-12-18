@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+
+{% block styles %}
+<style>
+
+/* LOGIN CONTAINER */
+
+.login-container {
+    max-width: 420px;
+    margin: 55px auto;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #D6C4AF;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(11, 25, 48, 0.12);
+}
+
+/* HEADING */
+
+.login-container h2 {
+    text-align: center;
+    color: #14213D;
+    font-size: 27px;
+    margin-bottom: 10px;
+    font-weight: 750;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #64748B;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* FORM FIELDS */
+
+.login-container form p {
+    margin-bottom: 18px;
+    color: #14213D;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #D6C4AF;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    box-sizing: border-box;
+    background: #F8FAFC;
+    color: #14213D;
+    transition: 0.3s;
+}
+
+.login-container input:focus {
+    border-color: #1D3557;
+    box-shadow: 0 0 0 3px rgba(29, 53, 87, 0.12);
+    background: #FFFFFF;
+}
+
+/* ERROR MESSAGE */
+
+.login-container ul.errorlist {
+    color: #B42318;
+    font-size: 13px;
+    margin: 5px 0;
+    padding-left: 18px;
+}
+
+/* LOGIN BUTTON */
+
+.login-container button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    background: linear-gradient(100deg, #14213D, #1D3557);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-container button:hover {
+    background: linear-gradient(100deg, #0B1930, #253B59);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(20, 33, 61, 0.18);
+}
+
+/* REGISTER LINK */
+
+.register-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #64748B;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #1D3557;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.register-link a:hover {
+    color: #14213D;
+    text-decoration: underline;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .login-container {
+        margin: 25px auto;
+        padding: 25px 20px;
+    }
+
+    .login-container h2 {
+        font-size: 24px;
+    }
+}
+
+</style>
+{% endblock styles %}
+
+
+{% block content %}
+
+<div class="login-container">
+
+    <h2>Welcome Back</h2>
+
+    <p class="login-subtitle">
+        Login to your Feedback Point account.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="register-link">
+        Don't have an account?
+        <a href="{% url 'register' %}">Create Account</a>
+    </p>
+
+</div>
+
+{% endblock %}

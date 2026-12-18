@@ -1,0 +1,191 @@
+
+{% extends 'base.html' %}
+
+{% block styles %}
+<style>
+
+/* FORM CONTAINER */
+
+.feedback-form-container {
+    max-width: 600px;
+    margin: 35px auto;
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #D6C4AF;
+    box-shadow: 0 8px 25px rgba(11, 25, 48, 0.12);
+}
+
+/* HEADING */
+
+.feedback-form-container h2 {
+    color: #14213D;
+    font-size: 26px;
+    margin-bottom: 8px;
+    font-weight: 750;
+}
+
+.subtitle {
+    color: #64748B;
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* INPUT FIELDS */
+
+.feedback-form-container input[type="text"],
+.feedback-form-container select,
+.feedback-form-container textarea {
+    width: 100%;
+    display: block;
+    padding: 13px;
+    margin-bottom: 18px;
+    border: 1px solid #D6C4AF;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    background: #F8FAFC;
+    color: #14213D;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.feedback-form-container input::placeholder,
+.feedback-form-container textarea::placeholder {
+    color: #64748B;
+}
+
+.feedback-form-container input:focus,
+.feedback-form-container select:focus,
+.feedback-form-container textarea:focus {
+    border-color: #1D3557;
+    box-shadow: 0 0 0 3px rgba(29, 53, 87, 0.12);
+    background: #FFFFFF;
+}
+
+.feedback-form-container textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* RATING */
+
+.rating-heading {
+    color: #14213D;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-bottom: 25px;
+}
+
+.rating input {
+    display: none;
+}
+
+.rating label {
+    font-size: 35px;
+    color: #CBD5E1;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.rating label:hover,
+.rating label:hover ~ label,
+.rating input:checked ~ label {
+    color: #D4A017;
+}
+
+/* SUBMIT BUTTON */
+
+.submit-btn {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(100deg, #14213D, #1D3557);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(100deg, #0B1930, #253B59);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(20, 33, 61, 0.18);
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .feedback-form-container {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .feedback-form-container h2 {
+        font-size: 23px;
+    }
+}
+
+</style>
+{% endblock styles %}
+
+
+{% block content %}
+
+<div class="feedback-form-container">
+
+    <h2>Add Feedback</h2>
+
+    <p class="subtitle">
+        Share your experience and help others make better decisions.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.category }}
+
+        {{ form.product }}
+
+        {{ form.description }}
+
+        <h3 class="rating-heading">Give Your Rating</h3>
+
+        <div class="rating">
+
+            <input type="radio" name="rating" value="5" id="star5" required>
+            <label for="star5">★</label>
+
+            <input type="radio" name="rating" value="4" id="star4">
+            <label for="star4">★</label>
+
+            <input type="radio" name="rating" value="3" id="star3">
+            <label for="star3">★</label>
+
+            <input type="radio" name="rating" value="2" id="star2">
+            <label for="star2">★</label>
+
+            <input type="radio" name="rating" value="1" id="star1">
+            <label for="star1">★</label>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Feedback
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

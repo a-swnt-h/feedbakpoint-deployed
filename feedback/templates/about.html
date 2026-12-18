@@ -1,0 +1,284 @@
+
+{% extends 'base.html' %}
+
+{% block styles %}
+<style>
+
+/* MAIN CONTAINER */
+
+.about-container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+/* MAIN INTRODUCTION CARD */
+
+.about-card {
+    background: linear-gradient(145deg, #FFFFFF, #F5F7FA);
+    border: 1px solid #D6C4AF;
+    border-radius: 24px;
+    padding: 70px 30px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-card::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(29,53,87,.05);
+    border-radius: 50%;
+    top: -120px;
+    right: -70px;
+}
+
+.about-card::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: rgba(29,53,87,.04);
+    border-radius: 50%;
+    bottom: -100px;
+    left: -60px;
+}
+
+.about-logo {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    font-size: 35px;
+    color: #FFFFFF;
+    background: linear-gradient(145deg, #14213D, #1D3557);
+    box-shadow: 0 8px 25px rgba(20,33,61,.25);
+    position: relative;
+    z-index: 1;
+}
+
+.about-card h1 {
+    font-size: 38px;
+    color: #14213D;
+    margin-bottom: 20px;
+    font-weight: 800;
+    position: relative;
+    z-index: 1;
+}
+
+.about-card h1 span {
+    color: #1D3557;
+}
+
+.about-card p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #536176;
+    font-size: 16px;
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+}
+
+/* BUTTONS */
+
+.about-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.about-buttons a {
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.view-btn {
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #14213D, #1D3557);
+    border: 1px solid #14213D;
+}
+
+.add-btn {
+    color: #14213D;
+    background: #FFFFFF;
+    border: 1px solid #1D3557;
+}
+
+.about-buttons a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(20,33,61,.18);
+}
+
+.view-btn:hover {
+    background: #253B59;
+}
+
+.add-btn:hover {
+    background: #EAEFF5;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.feature {
+    background: #FFFFFF;
+    border: 1px solid #D6C4AF;
+    border-radius: 20px;
+    padding: 32px 22px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,.12);
+    transition: .3s ease;
+}
+
+.feature:nth-child(2) {
+    background: #F8FAFC;
+}
+
+.feature:nth-child(3) {
+    background: #FFFFFF;
+}
+
+.feature:hover {
+    transform: translateY(-7px);
+    border-color: #1D3557;
+    box-shadow: 0 14px 28px rgba(0,0,0,.2);
+}
+
+.feature-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    font-size: 30px;
+    background: #EAEFF5;
+    border: 1px solid #D6C4AF;
+}
+
+.feature h3 {
+    color: #14213D;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 50px 20px;
+    }
+
+    .about-card h1 {
+        font-size: 28px;
+    }
+
+}
+
+@media(max-width: 450px) {
+
+    .about-buttons {
+        flex-direction: column;
+    }
+
+    .about-buttons a {
+        width: 100%;
+    }
+
+}
+
+</style>
+{% endblock styles %}
+
+
+{% block content %}
+
+<div class="about-container">
+
+    <div class="about-card">
+
+        <div class="about-logo">💬</div>
+
+        <h1>Welcome to <span>Feedback Point</span></h1>
+
+        <p>
+            Feedback Point is a platform where people can share
+            their opinions, experiences, and reviews about products,
+            applications, and websites.
+
+            Explore feedback from other users, discover useful
+            experiences, and share your own feedback with the community.
+        </p>
+
+        <div class="about-buttons">
+
+            <a href="{% url 'review' %}" class="view-btn">
+                View Reviews →
+            </a>
+
+            <a href="{% url 'add_feedback' %}" class="add-btn">
+                Add Feedback +
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">📝</div>
+            <h3>Share Feedback</h3>
+            <p>Share your opinions and experiences with others.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⭐</div>
+            <h3>Give Ratings</h3>
+            <p>Rate products, apps, and websites using stars.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">👥</div>
+            <h3>Explore Reviews</h3>
+            <p>Read feedback shared by other users.</p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
