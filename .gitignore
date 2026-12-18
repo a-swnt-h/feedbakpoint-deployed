@@ -7,3 +7,8 @@ __pycache__/
 staticfiles/
 # Add db.sqlite3 below unless your simple project needs to push sample data
 db.sqlite3
+.neon
+node_modules/
+
+.vercel
+.env*
